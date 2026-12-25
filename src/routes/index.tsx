@@ -30,10 +30,11 @@ function Start() {
     <>
       {/* Hero: på mobil porträttet i full bredd. På större skärmar ligger porträttet i full
           originalupplösning (1600 px) centrerat på en bakgrund av den förlängda rosa väggen –
-          porträttet skalas aldrig om i en ihopbyggd bild, så ansiktet förblir skarpt. Allt tonas
-          ut nedåt i sidans yta. */}
+          porträttet skalas aldrig om i en ihopbyggd bild, så ansiktet förblir skarpt. Väggen är
+          alltid lika hög som porträttet (bredd = 2,4 × höjden, mer på mycket breda skärmar), så att
+          färgerna möts utan skarv. Allt tonas ut nedåt i sidans yta. */}
       <section aria-labelledby="namn" className="relative isolate">
-        <div className="relative md:h-[min(88svh,52rem)] md:bg-[url(/hero-vagg.webp)] md:bg-cover md:bg-center">
+        <div className="relative md:h-[min(88svh,52rem)] md:bg-[url(/hero-vagg.webp)] md:bg-[length:max(100%,min(211.2svh,124.8rem))_100%] md:bg-center">
           <img
             src={PORTRATT.src}
             srcSet={`${PORTRATT.litenSrc} 600w, ${PORTRATT.src} 1200w, ${PORTRATT.storSrc} 1600w`}
