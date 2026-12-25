@@ -10,9 +10,9 @@ import { PORTRATT, sidhuvud } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     sidhuvud({
-      titel: `${FORETAG.person} – styrelseordförande och styrelseledamot`,
+      titel: `${FORETAG.person} – professionell styrelseledamot`,
       beskrivning:
-        "Ankie Hvittfeldt är styrelseordförande och styrelseledamot med mer än 15 års erfarenhet och över 30 styrelseuppdrag i ägarledda, medarbetarägda, statligt ägda och noterade bolag.",
+        "Styrelseordförande och styrelseledamot med mer än 15 års erfarenhet och över 30 styrelseuppdrag i ägarledda, statligt ägda och noterade bolag.",
       sokvag: "/",
     }),
   component: Start,

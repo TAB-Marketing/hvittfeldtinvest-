@@ -9,7 +9,7 @@ export const Route = createFileRoute("/om-mig")({
     sidhuvud({
       titel: `Om ${FORETAG.person}`,
       beskrivning:
-        "Ankie Hvittfeldt är styrelseordförande och styrelseledamot med erfarenhet från över 30 styrelseuppdrag och ledande befattningar inom logistik, internationellt och i Sverige.",
+        "Ankie Hvittfeldt är styrelseordförande och styrelseledamot med erfarenhet från över 30 styrelseuppdrag och ledande befattningar inom logistik.",
       sokvag: "/om-mig",
       schema: [
         profilSchema(),
