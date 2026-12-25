@@ -33,6 +33,9 @@ export function Header() {
     };
   }, [pa]);
 
+  // Stäng menyn när sidan byts, även med webbläsarens bakåtknapp.
+  useEffect(() => setOppen(false), [pa]);
+
   useEffect(() => {
     if (!oppen) return;
     const stang = (e: KeyboardEvent) => e.key === "Escape" && setOppen(false);
