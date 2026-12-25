@@ -54,7 +54,7 @@ export const PLATSHALLARE = {
 /** Webbyrån som byggt och förvaltar sajten – loggan längst ner på varje sida länkar hit. */
 export const BYRA = {
   namn: "TAB Marketing",
-  url: "https://www.treatlymarketing.se",
+  url: "https://www.tabmarketing.se",
 } as const;
 
 declare const __SAJT_URL__: string;
