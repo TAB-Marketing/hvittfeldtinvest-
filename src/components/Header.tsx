@@ -14,7 +14,7 @@ const LANKAR = [
 export function Header() {
   const [oppen, setOppen] = useState(false);
   const [forbi, setForbi] = useState(false);
-  const pa = useRouterState({ select: (s) => s.location.pathname });
+  const { pathname: pa, href } = useRouterState({ select: (s) => s.location });
 
   // Genomskinligt tills man börjar scrolla in över sidans huvudrubrik (på startsidan namnet) –
   // sedan en svart, flytande box. Marginalen gör att vit text aldrig hamnar på ljus botten.
@@ -33,14 +33,25 @@ export function Header() {
     };
   }, [pa]);
 
-  // Stäng menyn när sidan byts, även med webbläsarens bakåtknapp.
-  useEffect(() => setOppen(false), [pa]);
+  // Även byte av sökparametrar på samma sida är en navigering.
+  useEffect(() => setOppen(false), [href]);
 
   useEffect(() => {
     if (!oppen) return;
-    const stang = (e: KeyboardEvent) => e.key === "Escape" && setOppen(false);
-    window.addEventListener("keydown", stang);
-    return () => window.removeEventListener("keydown", stang);
+    const stang = () => setOppen(false);
+    const tangent = (e: KeyboardEvent) => e.key === "Escape" && stang();
+    const dator = window.matchMedia("(min-width: 48rem)");
+    // Webbläsaren kan hantera ankarlänkar utan att routern byter sida.
+    window.addEventListener("keydown", tangent);
+    window.addEventListener("hashchange", stang);
+    window.addEventListener("popstate", stang);
+    dator.addEventListener("change", stang);
+    return () => {
+      window.removeEventListener("keydown", tangent);
+      window.removeEventListener("hashchange", stang);
+      window.removeEventListener("popstate", stang);
+      dator.removeEventListener("change", stang);
+    };
   }, [oppen]);
 
   // Ljus text när listen är svart, eller när den ligger över bilden på startsidan.
@@ -62,6 +73,7 @@ export function Header() {
       >
         <a
           href="#innehall"
+          onClick={() => setOppen(false)}
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
         >
           Hoppa till innehållet
