@@ -32,13 +32,13 @@ function Start() {
           originalupplösning (1600 px) centrerat på en bakgrund av den förlängda rosa väggen –
           porträttet skalas aldrig om i en ihopbyggd bild, så ansiktet förblir skarpt. Väggen är
           alltid lika hög som porträttet (bredd = 2,4 × höjden, mer på mycket breda skärmar), så att
-          färgerna möts utan skarv. Allt tonas ut nedåt i sidans yta. */}
+          färgerna möts utan skarv. Minsta höjden håller ögonen under menyn i låga fönster. */}
       <section aria-labelledby="namn" className="relative isolate">
-        <div className="relative md:h-[min(88svh,52rem)] md:bg-[url(/hero-vagg.webp)] md:bg-[length:max(100%,min(211.2svh,124.8rem))_100%] md:bg-center">
+        <div className="relative md:[--portratthojd:clamp(22rem,88svh,52rem)] md:h-(--portratthojd) md:bg-[url(/hero-vagg.webp)] md:bg-[length:max(100%,calc(2.4*var(--portratthojd)))_100%] md:bg-center">
           <img
             src={PORTRATT.src}
             srcSet={`${PORTRATT.litenSrc} 600w, ${PORTRATT.src} 1200w, ${PORTRATT.storSrc} 1600w`}
-            sizes="(min-width: 768px) min(88svh, 52rem), 100vw"
+            sizes="(min-width: 48rem) clamp(22rem, 88svh, 52rem), 100vw"
             alt={PORTRATT.alt}
             width={PORTRATT.bredd}
             height={PORTRATT.hojd}

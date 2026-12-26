@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ordmarke } from "@/components/Brand";
 import { FORETAG } from "@/lib/foretag";
 
@@ -14,6 +14,7 @@ const LANKAR = [
 export function Header() {
   const [oppen, setOppen] = useState(false);
   const [forbi, setForbi] = useState(false);
+  const menyknapp = useRef<HTMLButtonElement>(null);
   const { pathname: pa, href } = useRouterState({ select: (s) => s.location });
 
   // Genomskinligt tills man börjar scrolla in över sidans huvudrubrik (på startsidan namnet) –
@@ -39,7 +40,11 @@ export function Header() {
   useEffect(() => {
     if (!oppen) return;
     const stang = () => setOppen(false);
-    const tangent = (e: KeyboardEvent) => e.key === "Escape" && stang();
+    const tangent = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      stang();
+      menyknapp.current?.focus({ preventScroll: true });
+    };
     const dator = window.matchMedia("(min-width: 48rem)");
     // Webbläsaren kan hantera ankarlänkar utan att routern byter sida.
     window.addEventListener("keydown", tangent);
@@ -63,7 +68,13 @@ export function Header() {
   }`;
 
   return (
-    <header className="sticky top-0 z-30 -mb-[6.5rem] px-3 pt-3 sm:px-5">
+    // Låt menyn fällas ut över sidan utan att flytta länken som får fokus efter menyn.
+    <header
+      className="sticky top-0 z-30 -mb-[6.5rem] h-[5.75rem] px-3 pt-3 sm:px-5"
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOppen(false);
+      }}
+    >
       <div
         className={`mx-auto max-w-[84rem] rounded-[1.25rem] transition-[background-color,box-shadow] duration-300 ${
           morkt
@@ -102,6 +113,7 @@ export function Header() {
           </nav>
 
           <button
+            ref={menyknapp}
             type="button"
             aria-label={oppen ? "Stäng meny" : "Öppna meny"}
             aria-expanded={oppen}
@@ -121,7 +133,7 @@ export function Header() {
           <nav
             id="mobilmeny"
             aria-label="Mobilmeny"
-            className="container-page flex flex-col pb-4 md:hidden"
+            className="container-page flex max-h-[calc(100dvh-6.5rem)] flex-col overflow-y-auto overscroll-contain pb-4 md:hidden"
           >
             {LANKAR.map((l) => (
               <Link
