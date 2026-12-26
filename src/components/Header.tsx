@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ordmarke } from "@/components/Brand";
 import { FORETAG } from "@/lib/foretag";
 
@@ -14,7 +14,8 @@ const LANKAR = [
 export function Header() {
   const [oppen, setOppen] = useState(false);
   const [forbi, setForbi] = useState(false);
-  const pa = useRouterState({ select: (s) => s.location.pathname });
+  const menyknapp = useRef<HTMLButtonElement>(null);
+  const { pathname: pa, href } = useRouterState({ select: (s) => s.location });
 
   // Genomskinligt tills man börjar scrolla in över sidans huvudrubrik (på startsidan namnet) –
   // sedan en svart, flytande box. Marginalen gör att vit text aldrig hamnar på ljus botten.
@@ -33,11 +34,29 @@ export function Header() {
     };
   }, [pa]);
 
+  // Även byte av sökparametrar på samma sida är en navigering.
+  useEffect(() => setOppen(false), [href]);
+
   useEffect(() => {
     if (!oppen) return;
-    const stang = (e: KeyboardEvent) => e.key === "Escape" && setOppen(false);
-    window.addEventListener("keydown", stang);
-    return () => window.removeEventListener("keydown", stang);
+    const stang = () => setOppen(false);
+    const tangent = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      stang();
+      menyknapp.current?.focus({ preventScroll: true });
+    };
+    const dator = window.matchMedia("(min-width: 48rem)");
+    // Webbläsaren kan hantera ankarlänkar utan att routern byter sida.
+    window.addEventListener("keydown", tangent);
+    window.addEventListener("hashchange", stang);
+    window.addEventListener("popstate", stang);
+    dator.addEventListener("change", stang);
+    return () => {
+      window.removeEventListener("keydown", tangent);
+      window.removeEventListener("hashchange", stang);
+      window.removeEventListener("popstate", stang);
+      dator.removeEventListener("change", stang);
+    };
   }, [oppen]);
 
   // Ljus text när listen är svart, eller när den ligger över bilden på startsidan.
@@ -49,7 +68,13 @@ export function Header() {
   }`;
 
   return (
-    <header className="sticky top-0 z-30 -mb-[6.5rem] px-3 pt-3 sm:px-5">
+    // Låt menyn fällas ut över sidan utan att flytta länken som får fokus efter menyn.
+    <header
+      className="sticky top-0 z-30 -mb-[6.5rem] h-[5.75rem] px-3 pt-3 sm:px-5"
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOppen(false);
+      }}
+    >
       <div
         className={`mx-auto max-w-[84rem] rounded-[1.25rem] transition-[background-color,box-shadow] duration-300 ${
           morkt
@@ -59,6 +84,7 @@ export function Header() {
       >
         <a
           href="#innehall"
+          onClick={() => setOppen(false)}
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
         >
           Hoppa till innehållet
@@ -87,6 +113,7 @@ export function Header() {
           </nav>
 
           <button
+            ref={menyknapp}
             type="button"
             aria-label={oppen ? "Stäng meny" : "Öppna meny"}
             aria-expanded={oppen}
@@ -106,7 +133,7 @@ export function Header() {
           <nav
             id="mobilmeny"
             aria-label="Mobilmeny"
-            className="container-page flex flex-col pb-4 md:hidden"
+            className="container-page flex max-h-[calc(100dvh-6.5rem)] flex-col overflow-y-auto overscroll-contain pb-4 md:hidden"
           >
             {LANKAR.map((l) => (
               <Link

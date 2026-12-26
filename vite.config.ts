@@ -7,12 +7,12 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // Sajtens publika adress, används i canonical-länkar, sitemap, delningsbilder och strukturerad
-// data. På Vercel används projektets produktionsdomän (VERCEL_PROJECT_PRODUCTION_URL) – även i
-// förhandsversioner – så att Google bara indexerar en adress. Kopplas en egen domän i Vercel
-// följer den med automatiskt. SAJT_URL överstyr vid behov (t.ex. https://www.hvittfeldtinvest.se).
-const produktion = process.env["VERCEL_PROJECT_PRODUCTION_URL"];
+// data. På Vercel används alltid den riktiga domänen – även i förhandsversioner – så att Google
+// bara indexerar en adress. Den skrivs ut här i stället för att läsas från Vercel, eftersom ett
+// bygge som gjorts innan domänen kopplades annars pekar på vercel.app. SAJT_URL överstyr vid behov.
 const sajtUrl =
-  process.env["SAJT_URL"] ?? (produktion ? `https://${produktion}` : "http://localhost:3000");
+  process.env["SAJT_URL"] ??
+  (process.env["VERCEL"] ? "https://www.hvittfeldtinvest.se" : "http://localhost:3000");
 
 export default defineConfig({
   tanstackStart: {

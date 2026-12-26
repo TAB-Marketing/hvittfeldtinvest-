@@ -61,11 +61,33 @@ function withCdnCache(request: Request, response: Response): Response {
   if (request.headers.has("authorization")) return response;
   if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
   if (response.headers.has("set-cookie")) return response;
-  if (response.headers.has("vercel-cdn-cache-control") || response.headers.has("cdn-cache-control")) return response;
+  if (response.headers.has("vercel-cdn-cache-control") || response.headers.has("cdn-cache-control"))
+    return response;
   if (/no-store|private/i.test(response.headers.get("cache-control") ?? "")) return response;
   const headers = new Headers(response.headers);
   headers.set("Vercel-CDN-Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
-  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+/** Säkerhetshuvuden på alla sidor. Inramningsskyddet gäller bara på Vercel, så att Lovables förhandsvisning fungerar. */
+function withSecurityHeaders(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (process.env["VERCEL"]) {
+    headers.set("X-Frame-Options", "SAMEORIGIN");
+    headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 export default {
@@ -73,13 +95,17 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return withCdnCache(request, await normalizeCatastrophicSsrResponse(response));
+      return withSecurityHeaders(
+        withCdnCache(request, await normalizeCatastrophicSsrResponse(response)),
+      );
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return withSecurityHeaders(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };

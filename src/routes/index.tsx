@@ -10,9 +10,9 @@ import { PORTRATT, sidhuvud } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     sidhuvud({
-      titel: `${FORETAG.person} – styrelseordförande och styrelseledamot`,
+      titel: `${FORETAG.person} – professionell styrelseledamot`,
       beskrivning:
-        "Ankie Hvittfeldt är styrelseordförande och styrelseledamot med mer än 15 års erfarenhet och över 30 styrelseuppdrag i ägarledda, medarbetarägda, statligt ägda och noterade bolag.",
+        "Styrelseordförande och styrelseledamot med mer än 15 års erfarenhet och över 30 styrelseuppdrag i ägarledda, statligt ägda och noterade bolag.",
       sokvag: "/",
     }),
   component: Start,
@@ -28,26 +28,24 @@ const ROLLER = [
 function Start() {
   return (
     <>
-      {/* Hero: bilden täcker hela bredden och tonas ut nedåt i sidans yta. På mobil används
-          originalet (kvadratiskt), på större skärmar en bredare version där väggen förlängts. */}
+      {/* Hero: på mobil porträttet i full bredd. På större skärmar ligger porträttet i full
+          originalupplösning (1600 px) centrerat på en bakgrund av den förlängda rosa väggen –
+          porträttet skalas aldrig om i en ihopbyggd bild, så ansiktet förblir skarpt. Väggen är
+          alltid lika hög som porträttet (bredd = 2,4 × höjden, mer på mycket breda skärmar), så att
+          färgerna möts utan skarv. Minsta höjden håller ögonen under menyn i låga fönster. */}
       <section aria-labelledby="namn" className="relative isolate">
-        <picture>
-          <source
-            media="(min-width: 768px)"
-            srcSet="/hero-bred-1600.webp 1600w, /hero-bred.webp 2400w"
-            sizes="100vw"
-          />
+        <div className="relative md:[--portratthojd:clamp(22rem,88svh,52rem)] md:h-(--portratthojd) md:bg-[url(/hero-vagg.webp)] md:bg-[length:max(100%,calc(2.4*var(--portratthojd)))_100%] md:bg-center">
           <img
             src={PORTRATT.src}
-            srcSet={`${PORTRATT.litenSrc} 480w, ${PORTRATT.src} 800w`}
-            sizes="100vw"
+            srcSet={`${PORTRATT.litenSrc} 600w, ${PORTRATT.src} 1200w, ${PORTRATT.storSrc} 1600w`}
+            sizes="(min-width: 48rem) clamp(22rem, 88svh, 52rem), 100vw"
             alt={PORTRATT.alt}
             width={PORTRATT.bredd}
             height={PORTRATT.hojd}
             fetchPriority="high"
-            className="block aspect-square w-full object-cover object-top md:aspect-auto md:h-[min(88svh,52rem)]"
+            className="block aspect-square w-full object-cover object-top md:absolute md:inset-y-0 md:left-1/2 md:h-full md:w-auto md:-translate-x-1/2 md:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent)]"
           />
-        </picture>
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-b from-transparent via-background/75 to-background"

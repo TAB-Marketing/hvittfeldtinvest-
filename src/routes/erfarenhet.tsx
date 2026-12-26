@@ -12,7 +12,7 @@ export const Route = createFileRoute("/erfarenhet")({
     sidhuvud({
       titel: "Uppdrag",
       beskrivning:
-        "Nuvarande och tidigare styrelseuppdrag, bland annat Everdrone, Healsafe, Lightning Group, Luftfartsverket och Green Cargo, samt operativ bakgrund från Volvo och Hemtex.",
+        "Nuvarande och tidigare styrelseuppdrag, bland annat Everdrone, Healsafe, Luftfartsverket och Green Cargo, samt bakgrund från Volvo och Hemtex.",
       sokvag: "/erfarenhet",
       schema: [
         brodsmulor([

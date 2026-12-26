@@ -7,7 +7,7 @@ import { BEHOVER_SAMTYCKE, oppnaInstallningar } from "@/lib/samtycke";
 
 const RUBRIK = "text-[0.68rem] font-medium tracking-[0.24em] text-rosa-ljus uppercase";
 const LANK =
-  "rounded-sm text-white/80 underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-rosa-ljus";
+  "inline-block rounded-sm py-1 text-white/80 underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-rosa-ljus";
 
 const SIDOR = [
   { to: "/om-mig", label: "Om mig" },
@@ -52,7 +52,7 @@ export function Footer() {
 
             <nav aria-label="Sidfot">
               <p className={RUBRIK}>Sidor</p>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-4 space-y-1">
                 {SIDOR.map((s) => (
                   <li key={s.to}>
                     <Link to={s.to} className={LANK}>

@@ -86,7 +86,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 2rem;
+    /* Håll tangentbordsfokus och ankarlänkar synliga under det fasta sidhuvudet. */
+    scroll-padding-top: 6.5rem;
   }
 
   body {

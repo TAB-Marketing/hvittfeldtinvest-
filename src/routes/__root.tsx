@@ -104,7 +104,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous",
       },
       // Loggan i sidhuvudet syns direkt – hämta den tidigt.
-      { rel: "preload", href: "/logo/hvittfeldt-liggande.webp", as: "image", type: "image/webp" },
+      // crossOrigin krävs: bilden används som mask, och då hämtar webbläsaren den med CORS.
+      {
+        rel: "preload",
+        href: "/logo/hvittfeldt-liggande.webp",
+        as: "image",
+        type: "image/webp",
+        crossOrigin: "anonymous",
+      },
       { rel: "preload", href: dmSansUrl, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
